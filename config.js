@@ -9,6 +9,11 @@ window.SALE_CONFIG = {
   // Leave empty ("") to show sample items as a preview.
   sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRupavB0JqvDETS3W-82aCu8cnfZC0bJakFLMbejNnTRo6J_ALnwf-NSCt_ZrCQwUH_CTHv6qkSVZJv/pub?gid=1344889761&single=true&output=csv",
 
+  // Backup: the Form Responses tab, published as CSV. Used only if the link above
+  // returns no items (e.g. the Site tab's formula shows #REF!). Spanish then comes
+  // only from the "ES fix" columns.
+  fallbackCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRupavB0JqvDETS3W-82aCu8cnfZC0bJakFLMbejNnTRo6J_ALnwf-NSCt_ZrCQwUH_CTHv6qkSVZJv/pub?gid=84448155&single=true&output=csv",
+
   // Your WhatsApp number, scrambled so it isn't readable as plain text in the code.
   // Ask Claude to change it — it's the number's digits reversed, then base64-encoded.
   whatsappCode: "MjI3NzIyMzE1OTI1",

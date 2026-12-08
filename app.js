@@ -581,12 +581,20 @@
   function load() {
     state.error = false;
     route();
+    function getCsv(url) {
+      return fetch(url + (url.indexOf('?') === -1 ? '?' : '&') + '_=' + Date.now())
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(function (text) { return rowsToItems(parseCSV(text)); });
+    }
     var p = state.sample
-      ? Promise.resolve(window.SAMPLE_CSV || '')
-      : fetch(CFG.sheetCsvUrl + (CFG.sheetCsvUrl.indexOf('?') === -1 ? '?' : '&') + '_=' + Date.now())
-        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); });
-    p.then(function (text) {
-      state.items = rowsToItems(parseCSV(text));
+      ? Promise.resolve(rowsToItems(parseCSV(window.SAMPLE_CSV || '')))
+      : getCsv(CFG.sheetCsvUrl).catch(function () { return []; }).then(function (items) {
+        // If the main tab is broken or empty, fall back to the raw responses tab.
+        if (items.length || !CFG.fallbackCsvUrl) return items;
+        return getCsv(CFG.fallbackCsvUrl);
+      });
+    p.then(function (items) {
+      state.items = items;
       state.loaded = true;
       route();
     }).catch(function () {
